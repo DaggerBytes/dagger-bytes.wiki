@@ -1,6 +1,4 @@
-Welcome to the dagger-bytes wiki!
-
-What is DaggerBytes?
+# What is DaggerBytes?
 * DaggerBytes is the first middle-man virtual assembly language, that provides a framework with APIs to decouple target language from the host for easy plug and play.
 * A user does not want to write assembly for each target for each host architecture.
 * A user can now easily add new targets to their emulation by using DaggerBytes to convert their target assembly code into DaggerBytes assembly, rather than manually injecting binaries in memory.
@@ -10,15 +8,15 @@ What is DaggerBytes?
 
 * This enables the user to no longer concern themselves with writing host specific assembly as DaggerBytes will take care of this.
 
-How does DaggerBytes "execute" the target assembly?
+# How does DaggerBytes "execute" the target assembly?
 * Target ASM -> DaggerBytes virtual ASM -> the backend of choice virtual ASM (e.g. JVM, WASM, .NET, ...etc.) -> Host ASM
 
 
-Which machines are supported?
+# Which machines are supported?
 * DaggerBytes supports both Stack Machines and Register Machines.
 
 
-Analogy using JVM, LLVM IR, Clang, GCC:
+# Analogy using JVM, LLVM IR, Clang, GCC:
 * Java and JVM, with it's AOT (ahead of time) build once, run anywhere by converting the code to be readable by the current host. 
 * LLVM is used to develop front end languages, and used as a backend for instruction set architecture.
 * With the introduction of LLVM, one only need to care about the language specs, and let LLVM take care of converting it to the host architecture.
@@ -28,21 +26,21 @@ Analogy using JVM, LLVM IR, Clang, GCC:
 * Clang is front end that generates LLVM IR (LLVM virtual assembly), and LLVM takes care of the rest.
 * GCC is the fullstack
 
-Why Rust?
+# Why Rust?
 * Security
 
 
 
 
-Relationship with QEMU:
+# Relationship with QEMU:
 * QEMU is designed as an executable emulation tool with a main function that gets executed, needing command line args
 * Since the design is a tool, QEMU cannot be easily used, embedded or automated in a language
 
-Relationship with Unicorn:
+# Relationship with Unicorn:
 * Unicorn is an emulation framework/library built on top of QEMU
 * QEMU acts as the runtime for Unicorn
 
-What can DaggerBytes be used for?
+# What can DaggerBytes be used for?
 * "Azure" like systems
 * CPU Emulation
 * QEMU competitor
@@ -51,7 +49,7 @@ What can DaggerBytes be used for?
 * Parallel Computing
 * Browser
 
-Codebase Architecture/Design:
+# Codebase Architecture/Design:
 * Compiler Definition = Initializer at the beginning for user to specify target type specifications (eg: register based machine, 32 bit, ...etc) so certain flags/features/APIs will be turned on/off.
 * When library is being built, user gets to choose which target type (similar to WASMER crate in rust, where you choose backend)
 * * E.g. store_val_into_reg(reg_num, val) will not work if ur machine is a stack machine
