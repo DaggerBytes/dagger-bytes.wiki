@@ -28,8 +28,7 @@
 
 # Why Rust?
 * Security
-* No Garbage Collection (faster)
-
+* Compile-time garbage collection
 
 
 # Relationship with QEMU:
