@@ -29,6 +29,7 @@
 # Why Rust?
 * Security
 * Compile-time garbage collection
+* Compile-time data race prevention (mutable references only one at a time)
 
 
 # Relationship with QEMU:
