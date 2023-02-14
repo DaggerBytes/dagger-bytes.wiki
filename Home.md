@@ -28,7 +28,7 @@
 
 # Why Rust?
 * Security
-
+* No Garbage Collection (faster)
 
 
 
